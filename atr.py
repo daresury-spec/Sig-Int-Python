@@ -10,8 +10,14 @@ df = pd.read_csv("new_data_with_coordinates.csv")
 df['Flight Price'] = df['Flight Price'].str.replace(",", "").astype(int)
 
 # Create a base map centered on India
-india_map = folium.Map(location=[22.0, 78.0], zoom_start=5, tiles='CartoDB positron')
+india_map = folium.Map(
+    location=[22.0, 78.0],
+    zoom_start=5,
+    tiles='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    attr='Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+)
 
+                                         
 # Add a marker cluster for airports
 marker_cluster = MarkerCluster().add_to(india_map)
 
